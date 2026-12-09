@@ -1,0 +1,184 @@
+/* 基本レイアウト */
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    background: #ffffff;
+    color: #111;
+}
+
+/* 全体：左右に配置 */
+#container {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* 左側エリア */
+#left-panel {
+    flex: 1;
+    background: #ffffff;
+    position: relative;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+/* 検出候補ヘッダ */
+#left-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+#dot {
+    width: 10px;
+    height: 10px;
+    background: #00cc33;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+#label {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* 右パネル */
+#right-panel {
+    width: 40%;
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* カメラ */
+#camera-wrapper {
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9; /* 横画面で 16:9 の見た目 */
+    background: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ボタン行 */
+#buttons {
+    margin-top: 20px;
+    display: flex;
+    gap: 15px;
+    justify-content: space-between;
+    align-items:center;
+    width: 100%;
+}
+
+.gray-btn, .yellow-btn, .blue-btn {
+    flex: 1;
+    padding: 12px;
+    font-size: 20px;
+    border-radius: 12px;
+    border: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* 黄色カメラボタン */
+.yellow-btn {
+    width: 72px;
+    height: 72px;
+    border-radius: 14px;
+    background: #ffe36d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    box-shadow: 0 3px 0 rgba(0,0,0,0.08) inset;
+}
+
+/* 青（クリア） */
+.blue-btn {
+    background: #99ccff;
+    border-radius: 12px;
+    height: 48px;
+    width: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+/* モードボタン */
+.mode-btn {
+    background: #e0e0e0;
+    color: #333;
+    border: none;
+    padding: 10px 16px;
+    font-size: 20px;
+    border-radius: 12px;
+    transition: 0.15s;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.mode-btn.active {
+    background: #4d86ff;
+    color: white;
+    font-weight: bold;
+}
+
+/* q-results / a-results のサムネイル */
+.quest-item {
+    display: inline-block;
+    margin: 6px;
+    text-align: center;
+}
+
+.quest-thumb {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #999;
+}
+
+.quest-text {
+    font-size: 16px;
+    color: red; /* Qは赤（AはJSで黒に差し替え） */
+    font-weight: bold;
+    margin-top: 6px;
+}
+
+/* q-results / a-results ラップ */
+#q-results, #a-results {
+    margin-top: 12px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+}
+
+/* 撮影押下中 */
+.yellow-btn.pressing { background: #ffcc33 !important; }
+
+/* 下のクリアテキスト */
+#clear-text {
+    text-align: center;
+    margin-top: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #222;
+}
+
+video {
+    pointer-events: none;
+}
