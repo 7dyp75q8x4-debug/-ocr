@@ -1,8 +1,9 @@
 /* =========================
-   script.js — 診断表示追加版
-   APIキー変更機能追加
+   script.js — 診断ログ削除版
+   APIキー変更機能あり
    既存機能は維持
    ========================= */
+
 const video = document.getElementById("video");
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
@@ -20,26 +21,6 @@ let answerHistory = new Set();
 const savedANumbers = new Map();
 let visionApiKey = null;
 const INTERVAL_MS = 1000;
-
-// ================== 一時診断表示 ==================
-function showVisionDebug(message) {
-    let panel = document.getElementById("vision-debug-panel");
-
-    if (!panel) {
-        panel = document.createElement("pre");
-        panel.id = "vision-debug-panel";
-        panel.style.cssText =
-            "position:fixed;left:8px;right:8px;bottom:8px;" +
-            "z-index:99999;max-height:35vh;overflow:auto;" +
-            "white-space:pre-wrap;word-break:break-word;" +
-            "background:#fff3cd;color:#222;" +
-            "border:2px solid #d39e00;border-radius:8px;" +
-            "padding:10px;font:13px/1.4 monospace;";
-        document.body.appendChild(panel);
-    }
-
-    panel.textContent = "Vision API 診断\n" + message;
-}
 
 // ================== APIキー ==================
 async function askForApiKeyIfNeeded() {
@@ -150,11 +131,6 @@ async function callVision(img) {
         }
     ).catch(error => {
         console.error("[Vision API] 通信エラー:", error);
-
-        showVisionDebug(
-            "通信エラー:\n" + (error?.message || String(error))
-        );
-
         return null;
     });
 
@@ -165,13 +141,6 @@ async function callVision(img) {
             status: res.status,
             error
         });
-
-        showVisionDebug(
-            "HTTP " + res.status +
-            "\nJSON解析エラー:\n" +
-            (error?.message || String(error))
-        );
-
         return null;
     });
 
@@ -184,33 +153,8 @@ async function callVision(img) {
             error: data?.error ?? data
         });
 
-        showVisionDebug(
-            "HTTP " + res.status + " " + res.statusText +
-            "\n" +
-            JSON.stringify(data?.error ?? data, null, 2)
-        );
-
     } else if (data.responses?.[0]?.error) {
         console.error("[Vision API] OCRエラー:", data.responses[0].error);
-
-        showVisionDebug(
-            "HTTP " + res.status +
-            "\nOCRエラー:\n" +
-            JSON.stringify(data.responses[0].error, null, 2)
-        );
-
-    } else {
-        const annotations = data.responses?.[0]?.textAnnotations || [];
-
-        showVisionDebug(
-            "HTTP " + res.status + "（通信成功）\n" +
-            "OCR検出テキスト数: " + annotations.length + "\n" +
-            (
-                annotations[0]?.description
-                    ? "読み取り内容:\n" + annotations[0].description
-                    : "文字は検出されませんでした"
-            )
-        );
     }
 
     return data;
