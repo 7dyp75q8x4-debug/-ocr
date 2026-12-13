@@ -1,5 +1,6 @@
 /* =========================
    script.js — 診断表示追加版
+   APIキー変更機能追加
    既存機能は維持
    ========================= */
 const video = document.getElementById("video");
@@ -42,6 +43,27 @@ function showVisionDebug(message) {
 
 // ================== APIキー ==================
 async function askForApiKeyIfNeeded() {
+    const params = new URLSearchParams(location.search);
+
+    // URLに ?changeKey=1 がある場合、新しいキーに変更
+    if (params.get("changeKey") === "1") {
+        const key = prompt("新しいVision API Keyを入力してください");
+
+        if (!key || !key.trim()) {
+            alert("APIキーが必要です");
+            return askForApiKeyIfNeeded();
+        }
+
+        visionApiKey = key.trim();
+        localStorage.setItem("vision_api_key", visionApiKey);
+
+        history.replaceState({}, "", location.pathname);
+
+        alert("新しいAPIキーを保存しました！");
+        return;
+    }
+
+    // 通常時は保存済みキーを使用
     visionApiKey = localStorage.getItem("vision_api_key");
 
     if (visionApiKey) return;
@@ -261,12 +283,12 @@ async function runQMode() {
     detected.forEach(d => {
         const cut = document.createElement("canvas");
 
-        // ===== 固定トリミング（ここだけ変更）=====
+        // ===== 固定トリミング =====
         const marginLeft   = 40;
         const marginRight  = 60;
         const marginTop    = 20;
         const marginBottom = 90;
-        // ================================
+        // ==========================
 
         const sx = Math.max(d.x - marginLeft, 0);
         const sy = Math.max(d.y - marginTop, 0);
@@ -321,12 +343,12 @@ async function runAMode() {
 
     detected.forEach(d => {
 
-        // ===== 固定トリミング（ここだけ変更）=====
+        // ===== 固定トリミング =====
         const marginLeft   = 40;
         const marginRight  = 60;
         const marginTop    = 20;
         const marginBottom = 90;
-        // ================================
+        // ==========================
 
         const sx = Math.max(d.x - marginLeft, 0);
         const sy = Math.max(d.y - marginTop, 0);
